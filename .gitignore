@@ -1,0 +1,49 @@
+# Gradle, Kotlin and generated build output
+.gradle/
+.kotlin/
+build/
+out/
+*.class
+
+# Android SDK paths, native build caches and generated packages
+local.properties
+.cxx/
+.externalNativeBuild/
+captures/
+*.apk
+*.aab
+*.ap_
+
+# IDE and editor files
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+
+# Local environment and signing credentials (keep examples versioned)
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.jks
+*.keystore
+keystore.properties
+*.key
+*.pem
+
+# Runtime data, logs and diagnostic dumps
+/infra/.data/
+/.data/
+*.log
+*.hprof
+hs_err_pid*
+replay_pid*
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+
+# Gradle Wrapper files, version catalogs, migrations, specs and contracts
+# are intentionally versioned; do not add a blanket *.jar ignore rule.

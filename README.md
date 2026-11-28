@@ -21,3 +21,9 @@ Proposta de plataforma familiar de ensino de inglês, Android nativo e backend K
 - `BOOTSTRAP-PROMPT.md`: prompt inicial para o harness.
 
 Status: proposta para aprovação. Versões de dependências, capacidades do dispositivo, qualidade pedagógica e integração de voz ainda não foram verificadas. Não há implantação nem testes executados neste pacote.
+
+## Preparação iniciada em 2026-11-28
+
+Java 25 LTS é requisito confirmado pelo proprietário para o JDK do projeto e runtime do backend. O `.gitignore` já cobre arquivos locais e gerados, preservando wrapper, contratos e exemplos de configuração.
+
+O [plano da SPEC-001](specs/001-project-foundation/plan.md) reúne escopo, contrato de diagnóstico, matriz proposta e gate de aprovação antes de código. Consulte o [estado atual](docs/status/current-state.md), as [limitações](docs/status/known-issues.md) e as [próximas ações](docs/status/next-actions.md). Os comandos do quickstart são planejados e ainda não existem; nenhum build ou teste da aplicação foi executado.

@@ -1,0 +1,78 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Family English — Foundation Diagnostics",
+    "version": "1.0.0",
+    "description": "Proposta SPEC-001. Resumos públicos de disponibilidade sem detalhes internos ou dados pessoais."
+  },
+  "paths": {
+    "/actuator/health": {
+      "get": {
+        "operationId": "getHealth",
+        "description": "Disponibilidade agregada, incluindo PostgreSQL e migração aplicada.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Servidor e banco disponíveis.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Healthy"}}}
+          },
+          "503": {
+            "description": "Serviço indisponível; sem exposição da causa interna.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Unhealthy"}}}
+          }
+        }
+      }
+    },
+    "/api/v1/diagnostics": {
+      "get": {
+        "operationId": "getDiagnostics",
+        "description": "Contrato versionado de prontidão consumido pelo Android.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Pronto para conexão.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ReadyDiagnostic"}}}
+          },
+          "503": {
+            "description": "Indisponível; cliente pode oferecer nova tentativa.",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/UnavailableDiagnostic"}}}
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Healthy": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["status"],
+        "properties": {"status": {"type": "string", "const": "UP"}}
+      },
+      "Unhealthy": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["status"],
+        "properties": {"status": {"type": "string", "const": "DOWN"}}
+      },
+      "ReadyDiagnostic": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["schemaVersion", "status"],
+        "properties": {
+          "schemaVersion": {"type": "integer", "const": 1},
+          "status": {"type": "string", "const": "UP"}
+        }
+      },
+      "UnavailableDiagnostic": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["schemaVersion", "status"],
+        "properties": {
+          "schemaVersion": {"type": "integer", "const": 1},
+          "status": {"type": "string", "const": "DOWN"}
+        }
+      }
+    }
+  }
+}

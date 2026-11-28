@@ -5,6 +5,9 @@ Versão 0.1 | 2026-11-28 | Proposta
 ## Missão
 Construir uma escola familiar inteligente: currículo estruturado, instrutor pessoal por IA, atividades dinâmicas, conversação e missões coletivas, com continuidade offline. A IA pedagógica funciona dentro do produto; o agente de engenharia constrói o produto inteiro. O humano é proprietário do produto, aprova decisões críticas e valida a experiência.
 
+## Decisões confirmadas pelo proprietário
+- 2026-11-28: Java 25 LTS como JDK do projeto e runtime do backend. Os demais itens identificados como proposta continuam sujeitos aos respectivos gates.
+
 ## Requisitos de produto
 | ID | Capacidade | Critério essencial |
 |---|---|---|

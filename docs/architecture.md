@@ -20,7 +20,7 @@ flowchart TD
 ## Stack proposta
 | Camada | Componentes |
 |---|---|
-| JVM | Kotlin, Java 21 LTS, Gradle Kotlin DSL, wrapper e version catalog |
+| JVM | Kotlin, Java 25 LTS (confirmado pelo proprietário), Gradle Kotlin DSL, wrapper e version catalog |
 | Servidor | Spring Boot, MVC, Modulith, Security, Data JPA/Hibernate, Validation, Actuator, Jackson Kotlin, Springdoc OpenAPI |
 | IA | Spring AI, adaptadores de provedores, saídas estruturadas, tool calling |
 | Dados | PostgreSQL, Flyway, JSONB para payloads dinâmicos |
@@ -31,6 +31,8 @@ flowchart TD
 | Infra | Docker Compose, Caddy, filesystem ou armazenamento S3 compatível, GitHub Actions, Micrometer, OpenTelemetry |
 
 Fixar versões estáveis após verificar documentação e matriz de compatibilidade; não assumir que Java, Gradle, AGP, Kotlin, Spring Boot e Spring AI compartilham versões compatíveis. Redis, pgvector, Prometheus/Grafana, Ollama/llama.cpp somente mediante necessidade. Sem Kubernetes, Kafka ou microsserviços no MVP.
+
+Java 25 é requisito do projeto, confirmado em 2026-11-28: usar JDK 25 para o build e Java 25 no backend. A configuração de bytecode Android deve respeitar D8/ART e não pressupor disponibilidade de APIs Java SE 25 no dispositivo. Fixar toolchains explicitamente; não usar automaticamente o JDK global da máquina.
 
 ## Repositório
 ```

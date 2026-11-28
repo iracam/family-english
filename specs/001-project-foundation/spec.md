@@ -13,7 +13,7 @@ Demonstrar que agentes conseguem construir, testar, executar e manter backend e 
 ## Requisitos
 | ID | Requisito | Evidência esperada |
 |---|---|---|
-| FR-001 | Monorepo e Gradle Wrapper com versões fixadas | Build em checkout limpo |
+| FR-001 | Monorepo, JDK 25 LTS e Gradle Wrapper com versões fixadas | Build em checkout limpo com Java 25 |
 | FR-002 | Kotlin/Spring Boot mínimo | Teste e execução JVM |
 | FR-003 | PostgreSQL em Compose e Flyway inicial | Integração Testcontainers / smoke |
 | FR-004 | Endpoint health e contrato de diagnóstico sem dados sensíveis | Teste HTTP e schema |
